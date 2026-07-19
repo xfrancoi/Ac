@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asados & Carbón | El Verdadero Sabor a la Parilla</title>
+    <style>
+        /* --- CSS: DISEÑO Y ESTILOS --- */
+        :root {
+            --color-principal: #1a1a1a; /* Negro carbón */
+            --color-acento: #e65c00;    /* Naranja fuego */
+            --color-texto: #ffffff;
+            --color-gris: #333333;
+            --color-fondo-claro: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-principal);
+            color: var(--color-texto);
+            scroll-behavior: smooth;
+        }
+
+        /* Navegación */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 2px solid var(--color-acento);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--color-acento);
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--color-acento);
+        }
+
+        /* Sección Hero (Inicio) */
+        .hero {
+            height: 100vh;
+            /* Reemplaza esta URL por una foto real de tus asados en el futuro */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1469&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .btn {
+            background-color: var(--color-acento);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.3s, background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #ff751a;
+        }
+
+        /* Sección Menú */
+        .menu-seccion {
+            padding: 80px 5%;
+            background-color: #222;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .titulo-seccion span {
+            color: var(--color-acento);
+        }
+
+        .menu-contenedor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .item-plato {
+            background-color: var(--color-gris);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: translateY 0.3s;
+        }
+
+        .item-plato:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-info {
+            padding: 20px;
+        }
+
+        .item-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .item-info p {
+            color: #bbb;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            height: 45px;
+        }
+
+        .precio-pedido {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .precio {
+            font-size: 1.3rem;
+            color: var(--color-acento);
+            font-weight: bold;
+        }
+
+        /* Sistema de Cotización / Pedido en JS */
+        .orden-flotante {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--color-acento);
+            padding: 15px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            display: none;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid #333;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header>
+        <div class="logo">🔥 Asados & Carbón</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#menu">Nuestro Menú</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN INICIO (HERO) -->
+    <section id="inicio" class="hero">
+        <h1>Cortes Premium al Carbón</h1>
+        <p>Pasión por el fuego, expertos en el sabor.</p>
+        <a href="#menu" class="btn">Ver el Menú</a>
+    </section>
+
+    <!-- SECCIÓN MENÚ -->
+    <section id="menu" class="menu-seccion">
+        <h2 class="titulo-seccion">Nuestras <span>Especialidades</span></h2>
+        
+        <div class="menu-contenedor">
+            <!-- Plato 1 -->
+            <div class="item-plato">
+                <div class="item-info">
+                    <h3>Picaña Suprema</h3>
+                    <p>Jugoso corte de picaña certificado, asado lentamente con sal en grano.</p>
+                    <div class="precio-pedido">
+                        <span class="precio">$18.50</span>
+                        <button class="btn" onclick="agregarAlPedido('Picaña Suprema', 18.50)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plato 2 -->
+            <div class="item-plato">
+                <div class="item-info">
+                    <h3>Costillas BBQ</h3>
+                    <p>Costillas de cerdo ahumadas durante 6 horas, bañadas en salsa BBQ artesanal.</p>
+                    <div class="precio-pedido">
+                        <span class="precio">$15.00</span>
+                        <button class="btn" onclick="agregarAlPedido('Costillas BBQ', 15.00)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plato 3 -->
+            <div class="item-plato">
+                <div class="item-info">
+                    <h3>Combo Parrillero (2 Pers.)</h3>
+                    <p>Bife, chorizo argentino, pollo, porción de papas rústicas y chimichurri.</p>
+                    <div class="precio-pedido">
+                        <span class="precio">$28.00</span>
+                        <button class="btn" onclick="agregarAlPedido('Combo Parrillero', 28.00)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BARRA INTERACTIVA DE PEDIDO (JAVASCRIPT) -->
+    <div id="barra-orden" class="orden-flotante">
+        <span id="resumen-pedido" style="font-weight: bold;">Items: 0 | Total: $0.00</span>
+        <button class="btn" style="background-color: white; color: black; padding: 5px 15px;" onclick="enviarWhatsApp()">Pedir por WhatsApp 📱</button>
+    </div>
+
+    <!-- SECCIÓN CONTACTO / FOOTER -->
+    <footer id="contacto">
+        <p style="margin-bottom: 15px; color: white;">📍 Ubicación: Av. Principal del Sabor #123</p>
+        <p style="margin-bottom: 25px;">📞 Teléfono / WhatsApp: +123 456 7890</p>
+        <hr style="border: 0; border-top: 1px solid #333; margin-bottom: 20px;">
+        <p>&copy; 2026 Asados & Carbón. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- --- JS: INTERACTIVIDAD --- -->
+    <script>
+        // Variables para controlar el carrito de compras simulado
+        let pedido = [];
+        let total = 0;
+
+        function agregarAlPedido(nombrePlato, precio) {
+            // Añadir el plato al array
+            pedido.push(nombrePlato);
+            // Sumar al total
+            total += precio;
+
+            // Actualizar la interfaz visual de la barra flotante
+            const barra = document.getElementById('barra-orden');
+            const resumen = document.getElementById('resumen-pedido');
+            
+            resumen.innerText = `Platos: ${pedido.length} | Total: $${total.toFixed(2)}`;
+            
+            // Mostrar la barra si estaba oculta
+            barra.style.display = 'flex';
+        }
+
+        function enviarWhatsApp() {
+            // Configura aquí tu número de teléfono real (con código de país, sin el signo +)
+            const numeroTelefono = "1234567890"; 
+            
+            // Crear el mensaje automático para WhatsApp
+            let mensaje = `¡Hola! Me gustaría hacer un pedido:\n\n`;
+            pedido.forEach(item => {
+                mensaje += `- ${item}\n`;
+            });
+            mensaje += `\n*Total a pagar: $${total.toFixed(2)}*`;
+
+            // Codificar el mensaje para la URL
+            const mensajeCodificado = encodeURIComponent(mensaje);
+            
+            // Redireccionar a WhatsApp
+            window.open(`https://wa.me/${numeroTelefono}?text=${mensajeCodificado}`, '_blank');
+        }
+    </script>
+</body>
+</html>
